@@ -8,7 +8,7 @@ public class VideoConversionFacade {
     public File convertVideo(String fileName, String format)
     {
         System.out.println("VideoConversionFacade: conversion started...");
-        VideoFile file= new VideoFile((fileName));
+        VideoFile file= new VideoFile(fileName);
         Codec sourceCodec= CodecFactory.extract(file);
         Codec destinationCodec;
 
@@ -18,10 +18,11 @@ public class VideoConversionFacade {
         else {
             destinationCodec= new OggCompressionCodec();
         }
+
         VideoFile buffer=BitrateReader.read(file,sourceCodec);
         VideoFile intermediateResult=BitrateReader.convert(buffer, destinationCodec);
         File result= (new AudioMixer()).fix(intermediateResult);
-        System.out.println("VidepConverisonFacade: conversion completed");
+        System.out.println("VideoConverisonFacade: conversion completed");
         return result;
 
 
